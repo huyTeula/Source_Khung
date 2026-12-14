@@ -1,0 +1,11 @@
+<Solution>
+  <Folder Name="/Library/">
+    <Project Path="Source_DAL/Source_DAL.csproj" />
+    <Project Path="Source_Services/Source_Services.csproj" />
+  </Folder>
+  <Project Path="source.client/source.client.esproj">
+    <Build />
+    <Deploy />
+  </Project>
+  <Project Path="Source.Server/Source.Server.csproj" />
+</Solution>

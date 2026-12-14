@@ -1,0 +1,30 @@
+import { Inject, Injectable } from "@angular/core";
+import { HttpClient } from "@angular/common/http";
+import { Observable } from "rxjs";
+
+@Injectable ({ providedIn: 'root' })
+export class CommonService {
+  constructor(
+    private http: HttpClient,
+    @Inject('BASE_URL') private baseUrl: string
+  ) {}
+  getAllChiNhanh(): Observable<any> {
+    return this.http.get(this.baseUrl + 'api/Common/GetChiNhanh', {});
+  }
+  //
+  getThongBao(): Observable<any> {
+    const user = JSON.parse(sessionStorage.getItem('currentUser') || '{}');
+    const userId = user.userId;
+    return this.http.get<any>(
+      this.baseUrl + `api/Common/GetMyNotifications?userId=${userId}`
+    );
+  }
+  markAsReadBulk(ids: number[]): Observable<any> {
+    const user = JSON.parse(sessionStorage.getItem('currentUser') || '{}');
+    const userId = user.userId;
+    return this.http.post(
+      this.baseUrl + `api/Common/MarkAsReadBulk?userId=${userId}`,
+      ids
+    );
+  }
+}
